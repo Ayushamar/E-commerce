@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: ecommerce
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:ecommerce}?useSSL=false&serverTimezone=UTC
+    username: ${DB_USER:root}
+    password: ${DB_PASS:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:change-me}
+            client-secret: ${GOOGLE_CLIENT_SECRET:change-me}
+            scope:
+              - email
+              - profile
+
+jwt:
+  secret: ${JWT_SECRET:8a8b1ef2d4c56e07711421685381e4b3e34b17b6a4a2db7f90e5f0ea99cde99a4c8c7fdfeb7b78f8cb080b4b2efc8f38d3840b3c106ceb52b2fbd20df13d52}
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:change-me}
+  api-key: ${CLOUDINARY_API_KEY:change-me}
+  api-secret: ${CLOUDINARY_API_SECRET:change-me}
+
+server:
+  port: 8080
